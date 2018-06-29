@@ -19,9 +19,23 @@ These data have filenames like `ptracks_*.hdf5`.
 * `snum` is snapshot number.
 * `parameters` are the parameters the pathfinding was done with.
 
-### Very Basic Analysis ###
+## Galaxy IDs Data ##
+These data have filenames like `galids_*.hdf5`.
 
-Load the data.
+### Description of keys ###
+
+Some data may not contain all these keys, depending on what I decided to save.
+
+* `gal_id` is the ID of the galaxy this particle is associated with, at each time. This is defined as the ID of the _least_ massive galaxy that contains the particle within its characteristic radius. The default characteristic radius is five times the stellar half-mass radius. By choosing the least massive galaxy, we preferentially associate particles with satellites. As of right now, the galaxy ID itself is the same as the instantaneous ID (i.e. not merger tree ID) of the host halo. A value of `-2` means the particle is not associated with any galaxy.
+* `mt_gal_id` is the merger tree ID of the galaxy this particle is associated with, at each time. This is defined as the ID of the _most_ massive galaxy that contains the particle within its characteristic radius. Not all galaxies are tracked by the merger tree, so by choosing the most massive galaxy we are more likely to choose the central galaxy in the simulation. As of right now, the galaxy ID itself is the same as the merger tree ID of the host halo. A value of `-2` means the particle is not associated with any galaxy.
+* `d_gal` is the distance to the center of the closest galaxy, in proper kpc.
+* `d_gal_scaled` is the distance to the center of the closest galaxy, after scaling by the stellar half-mass radius. Note: if the characteristic radius is not a multiple of the stellar half-mass radius, but some other length scale, then d_gal_scaled will be scaled by that length scale instead.
+* `d_other_gal` is the same as `d_gal`, but only for galaxies other than the simulation's central galaxy.
+* `d_other_gal_scaled` is the equivalent of `d_gal_scaled` but for `d_other_gal`.
+
+### Very Basic Analysis Examples ###
+
+Load the particle tracks data.
 ```python
 
 import h5py
@@ -63,17 +77,3 @@ The versions of the code that the pathfinding was run with, along with relevant 
 
 f.attrs.keys()
 ```
-
-## Galaxy IDs Data ##
-These data have filenames like `galids_*.hdf5`.
-
-### Description of keys ###
-
-Some data may not contain all these keys, depending on what I decided to save.
-
-* `gal_id` is the ID of the galaxy this particle is associated with, at each time. This is defined as the ID of the _least_ massive galaxy that contains the particle within its characteristic radius. The default characteristic radius is five times the stellar half-mass radius. By choosing the least massive galaxy, we preferentially associate particles with satellites. As of right now, the galaxy ID itself is the same as the instantaneous ID (i.e. not merger tree ID) of the host halo. A value of `-2` means the particle is not associated with any galaxy.
-* `mt_gal_id` is the merger tree ID of the galaxy this particle is associated with, at each time. This is defined as the ID of the _most_ massive galaxy that contains the particle within its characteristic radius. Not all galaxies are tracked by the merger tree, so by choosing the most massive galaxy we are more likely to choose the central galaxy in the simulation. As of right now, the galaxy ID itself is the same as the merger tree ID of the host halo. A value of `-2` means the particle is not associated with any galaxy.
-* `d_gal` is the distance to the center of the closest galaxy, in proper kpc.
-* `d_gal_scaled` is the distance to the center of the closest galaxy, after scaling by the stellar half-mass radius. Note: if the characteristic radius is not a multiple of the stellar half-mass radius, but some other length scale, then d_gal_scaled will be scaled by that length scale instead.
-* `d_other_gal` is the same as `d_gal`, but only for galaxies other than the simulation's central galaxy.
-* `d_other_gal_scaled` is the equivalent of `d_gal_scaled` but for `d_other_gal`.
