@@ -1,6 +1,8 @@
 # Working with linefinder Data
 
-## Particle Tracks Data ##
+## Particle Worldline Data ##
+Some of the most important data are the files containing the position, density, etc. of the tracked particles at each moment in time.
+We typically find the worldlines for 10^5 particles.
 These data have filenames like `ptracks_*.hdf5`.
 
 ### Description of keys ###
@@ -20,6 +22,7 @@ These data have filenames like `ptracks_*.hdf5`.
 * `parameters` are the parameters the pathfinding was done with.
 
 ## Galaxy IDs Data ##
+These data contain information about what galaxies and halos the tracked particles are associated with.
 These data have filenames like `galids_*.hdf5`.
 
 ### Description of keys ###
