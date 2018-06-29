@@ -33,7 +33,7 @@ Some data may not contain all these keys, depending on what I decided to save.
 * `d_other_gal` is the same as `d_gal`, but only for galaxies other than the simulation's central galaxy.
 * `d_other_gal_scaled` is the equivalent of `d_gal_scaled` but for `d_other_gal`.
 
-### Very Basic Analysis Examples ###
+## Very Basic Analysis Examples ##
 
 Load the particle tracks data.
 ```python
