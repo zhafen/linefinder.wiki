@@ -1,14 +1,7 @@
 # Working with linefinder Data
 
 ## Particle Tracks Data ##
-
-### Loading Data ###
-
-```python
-
-import h5py
-f = h5py.File( 'path_to_data/ptracks_example.hdf5', 'r' )
-```
+These data have filenames like `ptracks_*.hdf5`.
 
 ### Description of keys ###
 
@@ -28,35 +21,37 @@ f = h5py.File( 'path_to_data/ptracks_example.hdf5', 'r' )
 
 ### Very Basic Analysis ###
 
-Get the IDs of all the particles that were tracked.
+Load the data.
+```python
 
+import h5py
+f = h5py.File( 'path_to_data/ptracks_example.hdf5', 'r' )
+```
+
+Get the IDs of all the particles that were tracked.
 ```python
 
 f['ID'][...]
 ```
 
 Get the snapshots used when compiling the data.
-
 ```python
 
 f['snum'][...]
 ```
 
 Get the density of particle with index 10 at every snapshot.
-
 ```python
 f['Den'][...][10]
 ```
 
 Get the density of all particles at the latest snapshot.
-
 ```python
 
 f['Den'][...][:,0]
 ```
 
 Get the parameters the particle tracking was done with.
-
 ```python
 
 for key in f['parameters'].attrs.keys():
@@ -64,9 +59,15 @@ for key in f['parameters'].attrs.keys():
 ```
 
 The versions of the code that the pathfinding was run with, along with relevant cosmological constants, are stored in the `.hdf5` attributes.
-
 ```python
 
 f.attrs.keys()
 ```
 
+## Galaxy IDs Data ##
+These data have filenames like `galids_*.hdf5`.
+
+### Description of keys ###
+
+* `gal_id` is the ID of the galaxy this particle is associated with, at each time. This is defined as the ID of the _least_ massive galaxy that contains the particle within its characteristic radius. The default characteristic radius is five times the stellar half-mass radius. By choosing the least massive galaxy, we preferentially associate particles with satellites. As of right now, the galaxy ID itself is the same as the instantaneous ID (i.e. not merger tree ID) of the host halo. A value of `-2` means the particle is not associated with any galaxy.
+* `mt_gal_id` is the merger tree ID of the galaxy this particle is associated with, at each time. This is defined as the ID of the _most_ massive galaxy that contains the particle within its characteristic radius. Not all galaxies are tracked by the merger tree, so by choosing the most massive galaxy we are more likely to choose the central galaxy in the simulation. As of right now, the galaxy ID itself is the same as the merger tree ID of the host halo. A value of `-2` means the particle is not associated with any galaxy.
