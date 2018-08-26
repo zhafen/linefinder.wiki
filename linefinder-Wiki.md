@@ -9,7 +9,7 @@ These data have filenames like `ptracks_*.hdf5`.
 
 * `ID` is particle ID.
 * `ChildID` is particle Child ID.
-* `Ptype` is particle type (usually an integer).
+* `PType` is particle type (usually an integer).
 * `Den` is baryonic number density in cgs.
 * `M` is mass in solar masses.
 * `P` is position in physical kpc.
