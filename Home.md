@@ -1,0 +1,1 @@
+linefinder is a tool for finding and classifying the worldlines of Lagrangian parcels of mass, in the context of hydrodynamic simulations of galaxy formation. This wiki contains information helpful for using linefinder and the data products produced by linefinder.
