@@ -16,7 +16,7 @@ These data have filenames like `ptracks_*.hdf5`.
 * `SFR` is star formation rate in solar masses/year.
 * `T` is temperature in kelvin.
 * `V` is velocity in peculiar km/s.
-* `Z` is metal mass fraction in solar units.
+* `Z` is metal mass fraction in solar units (using Z_sun = 0.02).
 * `redshift` is, well, redshift.
 * `snum` is snapshot number.
 * `parameters` are the parameters the pathfinding was done with.
